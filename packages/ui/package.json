@@ -102,6 +102,11 @@
       "import": "./dist/button/baljak.js",
       "require": "./dist/button/baljak.cjs"
     },
+    "./tooltip/eclipse": {
+      "types": "./dist/tooltip/eclipse.d.ts",
+      "import": "./dist/tooltip/eclipse.js",
+      "require": "./dist/tooltip/eclipse.cjs"
+    },
     "./styles.css": "./dist/styles.css"
   },
   "files": [

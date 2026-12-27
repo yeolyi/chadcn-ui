@@ -1,0 +1,150 @@
+import CodeBlock from "@/components/docs/CodeBlock.astro"
+import ExamplePreview from "@/components/docs/ExamplePreview.astro"
+import { InstallTabs } from "@/components/docs/InstallTabs"
+import { TooltipDisabled } from "@/components/demos/tooltip/TooltipDisabled"
+import { TooltipMain } from "@/components/demos/tooltip/TooltipMain"
+import { TooltipSide } from "@/components/demos/tooltip/TooltipSide"
+import { TooltipWithIcon } from "@/components/demos/tooltip/TooltipWithIcon"
+import { tooltipSnippets } from "./tooltip.snippets"
+
+<ExamplePreview>
+  <TooltipMain slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={tooltipSnippets(props.slug).main} />
+</ExamplePreview>
+
+{props.description && (
+  <p className="not-prose whitespace-pre-line text-[0.95rem] leading-7 text-muted-foreground">
+    {props.description}
+  </p>
+)}
+
+## Installation
+
+<InstallTabs client:load pkg="@chadcn/ui" />
+
+<CodeBlock lang="tsx" code={tooltipSnippets(props.slug).install} />
+
+## Examples
+
+### Side
+
+Use the `side` prop to change where the tooltip appears.
+
+<ExamplePreview>
+  <TooltipSide slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={tooltipSnippets(props.slug).side} />
+</ExamplePreview>
+
+### Icon Button
+
+Use a tooltip to describe an icon button that has no visible label. Keep an `aria-label` on the trigger.
+
+<ExamplePreview>
+  <TooltipWithIcon slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={tooltipSnippets(props.slug).withIcon} />
+</ExamplePreview>
+
+### Disabled Button
+
+Disabled buttons do not receive pointer events, so wrap them in a `span` and use that as the trigger.
+
+<ExamplePreview>
+  <TooltipDisabled slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={tooltipSnippets(props.slug).disabled} />
+</ExamplePreview>
+
+## API Reference
+
+### TooltipProvider
+
+Shares delay settings with the tooltips inside it. Place it once at the root of the app.
+
+<div class="overflow-x-auto rounded-xl border">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b bg-muted/50">
+        <th class="p-3 text-left font-medium">Prop</th>
+        <th class="p-3 text-left font-medium">Type</th>
+        <th class="p-3 text-left font-medium">Default</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b">
+        <td class="p-3 font-mono text-sm">delayDuration</td>
+        <td class="p-3 font-mono text-xs">number</td>
+        <td class="p-3 font-mono text-sm">0</td>
+      </tr>
+      <tr>
+        <td class="p-3 font-mono text-sm">skipDelayDuration</td>
+        <td class="p-3 font-mono text-xs">number</td>
+        <td class="p-3 font-mono text-sm">300</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### Tooltip
+
+Manages the open state of a single tooltip.
+
+<div class="overflow-x-auto rounded-xl border">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b bg-muted/50">
+        <th class="p-3 text-left font-medium">Prop</th>
+        <th class="p-3 text-left font-medium">Type</th>
+        <th class="p-3 text-left font-medium">Default</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b">
+        <td class="p-3 font-mono text-sm">open</td>
+        <td class="p-3 font-mono text-xs">boolean</td>
+        <td class="p-3 font-mono text-sm">-</td>
+      </tr>
+      <tr class="border-b">
+        <td class="p-3 font-mono text-sm">defaultOpen</td>
+        <td class="p-3 font-mono text-xs">boolean</td>
+        <td class="p-3 font-mono text-sm">false</td>
+      </tr>
+      <tr>
+        <td class="p-3 font-mono text-sm">onOpenChange</td>
+        <td class="p-3 font-mono text-xs">(open: boolean) =&gt; void</td>
+        <td class="p-3 font-mono text-sm">-</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### TooltipContent
+
+The content shown while the tooltip is open.
+
+<div class="overflow-x-auto rounded-xl border">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b bg-muted/50">
+        <th class="p-3 text-left font-medium">Prop</th>
+        <th class="p-3 text-left font-medium">Type</th>
+        <th class="p-3 text-left font-medium">Default</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b">
+        <td class="p-3 font-mono text-sm">side</td>
+        <td class="p-3 font-mono text-xs">"top" | "right" | "bottom" | "left"</td>
+        <td class="p-3 font-mono text-sm">"top"</td>
+      </tr>
+      <tr class="border-b">
+        <td class="p-3 font-mono text-sm">sideOffset</td>
+        <td class="p-3 font-mono text-xs">number</td>
+        <td class="p-3 font-mono text-sm">0</td>
+      </tr>
+      <tr>
+        <td class="p-3 font-mono text-sm">align</td>
+        <td class="p-3 font-mono text-xs">"start" | "center" | "end"</td>
+        <td class="p-3 font-mono text-sm">"center"</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

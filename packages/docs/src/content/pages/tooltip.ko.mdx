@@ -1,0 +1,150 @@
+import CodeBlock from "@/components/docs/CodeBlock.astro"
+import ExamplePreview from "@/components/docs/ExamplePreview.astro"
+import { InstallTabs } from "@/components/docs/InstallTabs"
+import { TooltipDisabled } from "@/components/demos/tooltip/TooltipDisabled"
+import { TooltipMain } from "@/components/demos/tooltip/TooltipMain"
+import { TooltipSide } from "@/components/demos/tooltip/TooltipSide"
+import { TooltipWithIcon } from "@/components/demos/tooltip/TooltipWithIcon"
+import { tooltipSnippets } from "./tooltip.snippets"
+
+<ExamplePreview>
+  <TooltipMain slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={tooltipSnippets(props.slug).main} />
+</ExamplePreview>
+
+{props.description && (
+  <p className="not-prose whitespace-pre-line text-[0.95rem] leading-7 text-muted-foreground">
+    {props.description}
+  </p>
+)}
+
+## 설치
+
+<InstallTabs client:load pkg="@chadcn/ui" />
+
+<CodeBlock lang="tsx" code={tooltipSnippets(props.slug).install} />
+
+## 예제
+
+### 방향
+
+`side` prop으로 툴팁이 나타나는 방향을 변경할 수 있습니다.
+
+<ExamplePreview>
+  <TooltipSide slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={tooltipSnippets(props.slug).side} />
+</ExamplePreview>
+
+### 아이콘 버튼
+
+라벨이 없는 아이콘 버튼의 동작을 설명할 때 사용합니다. 트리거에는 `aria-label`을 함께 지정하세요.
+
+<ExamplePreview>
+  <TooltipWithIcon slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={tooltipSnippets(props.slug).withIcon} />
+</ExamplePreview>
+
+### 비활성화된 버튼
+
+비활성화된 버튼은 포인터 이벤트를 받지 않으므로 `span`으로 감싸 트리거로 사용합니다.
+
+<ExamplePreview>
+  <TooltipDisabled slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={tooltipSnippets(props.slug).disabled} />
+</ExamplePreview>
+
+## API 레퍼런스
+
+### TooltipProvider
+
+하위 툴팁의 지연 시간을 공유합니다. 앱의 최상단에 한 번만 배치하면 됩니다.
+
+<div class="overflow-x-auto rounded-xl border">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b bg-muted/50">
+        <th class="p-3 text-left font-medium">Prop</th>
+        <th class="p-3 text-left font-medium">타입</th>
+        <th class="p-3 text-left font-medium">기본값</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b">
+        <td class="p-3 font-mono text-sm">delayDuration</td>
+        <td class="p-3 font-mono text-xs">number</td>
+        <td class="p-3 font-mono text-sm">0</td>
+      </tr>
+      <tr>
+        <td class="p-3 font-mono text-sm">skipDelayDuration</td>
+        <td class="p-3 font-mono text-xs">number</td>
+        <td class="p-3 font-mono text-sm">300</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### Tooltip
+
+툴팁 하나의 열림 상태를 관리합니다.
+
+<div class="overflow-x-auto rounded-xl border">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b bg-muted/50">
+        <th class="p-3 text-left font-medium">Prop</th>
+        <th class="p-3 text-left font-medium">타입</th>
+        <th class="p-3 text-left font-medium">기본값</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b">
+        <td class="p-3 font-mono text-sm">open</td>
+        <td class="p-3 font-mono text-xs">boolean</td>
+        <td class="p-3 font-mono text-sm">-</td>
+      </tr>
+      <tr class="border-b">
+        <td class="p-3 font-mono text-sm">defaultOpen</td>
+        <td class="p-3 font-mono text-xs">boolean</td>
+        <td class="p-3 font-mono text-sm">false</td>
+      </tr>
+      <tr>
+        <td class="p-3 font-mono text-sm">onOpenChange</td>
+        <td class="p-3 font-mono text-xs">(open: boolean) =&gt; void</td>
+        <td class="p-3 font-mono text-sm">-</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### TooltipContent
+
+툴팁이 열렸을 때 표시되는 내용입니다.
+
+<div class="overflow-x-auto rounded-xl border">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b bg-muted/50">
+        <th class="p-3 text-left font-medium">Prop</th>
+        <th class="p-3 text-left font-medium">타입</th>
+        <th class="p-3 text-left font-medium">기본값</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b">
+        <td class="p-3 font-mono text-sm">side</td>
+        <td class="p-3 font-mono text-xs">"top" | "right" | "bottom" | "left"</td>
+        <td class="p-3 font-mono text-sm">"top"</td>
+      </tr>
+      <tr class="border-b">
+        <td class="p-3 font-mono text-sm">sideOffset</td>
+        <td class="p-3 font-mono text-xs">number</td>
+        <td class="p-3 font-mono text-sm">0</td>
+      </tr>
+      <tr>
+        <td class="p-3 font-mono text-sm">align</td>
+        <td class="p-3 font-mono text-xs">"start" | "center" | "end"</td>
+        <td class="p-3 font-mono text-sm">"center"</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

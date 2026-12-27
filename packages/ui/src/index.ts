@@ -15,6 +15,8 @@ export {
   SelectTrigger,
   SelectValue,
 } from "./select"
+// Top-level Tooltip is an alias for the "eclipse" variant.
+export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip/eclipse"
 
 // Re-exported components (original behavior, chad versions coming soon)
 export { Checkbox } from "./checkbox"
@@ -22,4 +24,3 @@ export { RadioGroup, RadioGroupItem } from "./radio-group"
 export { Slider } from "./slider"
 export { Switch } from "./switch"
 export { Textarea } from "./textarea"
-export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip"
