@@ -1,0 +1,11 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n"
+
+import { listTooltipSlugs } from "@/lib/tooltip-components"
+
+export const prerender = false
+
+return Astro.redirect(
+  getRelativeLocaleUrl("en", `docs/components/tooltip/${listTooltipSlugs()[0]}`),
+)
+---

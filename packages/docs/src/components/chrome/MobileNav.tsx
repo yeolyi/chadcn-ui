@@ -33,7 +33,10 @@ export function MobileNav({ basePath, strings, buttonHref }: Props) {
     { name: strings.introduction, href: `${basePath}/docs` },
     { name: strings.installation, href: `${basePath}/docs/installation` },
   ]
-  const components = [{ name: "Button", href: buttonHref }]
+  const components = [
+    { name: "Button", href: buttonHref },
+    { name: "Tooltip", href: `${basePath}/docs/components/tooltip` },
+  ]
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>

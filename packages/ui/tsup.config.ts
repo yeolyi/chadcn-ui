@@ -21,6 +21,7 @@ export default defineConfig({
     "button/dodge": "src/button/dodge.tsx",
     "button/patient": "src/button/patient.tsx",
     "button/baljak": "src/button/baljak.tsx",
+    "tooltip/eclipse": "src/tooltip/eclipse.tsx",
   },
   format: ["esm", "cjs"],
   dts: true,

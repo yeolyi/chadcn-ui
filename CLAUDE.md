@@ -24,6 +24,9 @@ packages/
         base.tsx                   # CVA + Radix Slot, no chad behavior
         shy.tsx                    # variant: dodges hover (current escape rename)
         # <slug>.tsx               # one file per variant
+      tooltip/
+        base.tsx                   # Radix Tooltip parts, no chad behavior
+        eclipse.tsx                # variant: grows until it covers the viewport
       lib/utils.ts                 # cn()
       index.ts                     # top-level Button = first/canonical variant
     tsup.config.ts                 # multi-entry: dist/index + dist/<comp>/<slug>
@@ -139,8 +142,10 @@ indent footgun below.
 
 ## Adding a brand new component (Input, Select, etc.)
 
-The repo currently only has Button. Several pieces are Button-specific and
-need generalizing first. Concretely:
+Tooltip (`lib/tooltip-components.ts`, `demos/tooltip/`, `pages/**/tooltip/`) is
+a working example of the duplicate-per-component approach. Likes share one table
+with Button, so its `HeartButton` slug is prefixed (`tooltip-<slug>`). Several
+pieces are still Button-specific. Concretely:
 
 - `lib/button-components.ts` — duplicate as `lib/<comp>-components.ts`
 - `lib/listButtonSlugs` / `getButtonVariant` — duplicate or generalize via a
