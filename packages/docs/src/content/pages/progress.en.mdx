@@ -1,0 +1,82 @@
+import CodeBlock from "@/components/docs/CodeBlock.astro"
+import ExamplePreview from "@/components/docs/ExamplePreview.astro"
+import { InstallTabs } from "@/components/docs/InstallTabs"
+import { ProgressControlled } from "@/components/demos/progress/ProgressControlled"
+import { ProgressLabel } from "@/components/demos/progress/ProgressLabel"
+import { ProgressMain } from "@/components/demos/progress/ProgressMain"
+import { progressSnippets } from "./progress.snippets"
+
+<ExamplePreview>
+  <ProgressMain slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={progressSnippets(props.slug).main} />
+</ExamplePreview>
+
+{props.description && (
+  <p className="not-prose whitespace-pre-line text-[0.95rem] leading-7 text-muted-foreground">
+    {props.description}
+  </p>
+)}
+
+## Installation
+
+<InstallTabs client:load pkg="@chadcn/ui" />
+
+<CodeBlock lang="tsx" code={progressSnippets(props.slug).install} />
+
+## Usage
+
+<CodeBlock lang="tsx" code={`<Progress value={33} />`} />
+
+### Keyboard
+
+With the progress bar focused, the right or up arrow key moves the handle forward.
+
+## Examples
+
+### Label
+
+Use `aria-labelledby` to associate the progress bar with its label.
+
+<ExamplePreview>
+  <ProgressLabel slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={progressSnippets(props.slug).label} />
+</ExamplePreview>
+
+### Controlled
+
+Use the `value` prop to set the target the bar can reach.
+
+<ExamplePreview>
+  <ProgressControlled slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={progressSnippets(props.slug).controlled} />
+</ExamplePreview>
+
+## API Reference
+
+### Progress
+
+The `Progress` component extends `Progress.Root` from Radix UI and forwards all remaining props. Assistive technology always receives the actual `value`.
+
+<div class="overflow-x-auto rounded-xl border">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b bg-muted/50">
+        <th class="p-3 text-left font-medium">Prop</th>
+        <th class="p-3 text-left font-medium">Type</th>
+        <th class="p-3 text-left font-medium">Default</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b">
+        <td class="p-3 font-mono text-sm">value</td>
+        <td class="p-3 font-mono text-xs">number | null</td>
+        <td class="p-3 font-mono text-sm">-</td>
+      </tr>
+      <tr>
+        <td class="p-3 font-mono text-sm">max</td>
+        <td class="p-3 font-mono text-xs">number</td>
+        <td class="p-3 font-mono text-sm">100</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

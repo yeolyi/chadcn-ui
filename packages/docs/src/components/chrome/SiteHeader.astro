@@ -6,11 +6,13 @@ import { InstagramLink } from "@/components/chrome/InstagramLink"
 import LocaleSwitcher from "@/components/chrome/LocaleSwitcher.astro"
 import { MobileNav } from "@/components/chrome/MobileNav"
 import { getLocale, tFor } from "@/i18n/locale"
+import { listProgressSlugs } from "@/lib/progress-components"
 
 const locale = getLocale(Astro)
 const s = tFor(Astro)
 const basePath = locale === "en" ? "/en" : ""
 const buttonHref = `${basePath}/docs/components/button`
+const progressHref = `${basePath}/docs/components/progress/${listProgressSlugs()[0]}`
 const navStrings = {
   menu: s.menu,
   home: s.home,
@@ -33,7 +35,13 @@ try {
 <header class="sticky top-0 z-50 w-full bg-background">
   <div class="container-wrapper px-6 3xl:fixed:px-0">
     <div class="flex h-(--header-height) items-center 3xl:fixed:container">
-      <MobileNav client:load basePath={basePath} strings={navStrings} buttonHref={buttonHref} />
+      <MobileNav
+        client:load
+        basePath={basePath}
+        strings={navStrings}
+        buttonHref={buttonHref}
+        progressHref={progressHref}
+      />
       <HomeLink href={basePath || "/"} />
       <div class="ml-auto flex items-center gap-2">
         <CursorToggle client:load />

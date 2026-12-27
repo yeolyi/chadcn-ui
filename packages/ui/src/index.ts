@@ -3,6 +3,7 @@
 // Use subpath imports for explicit variant selection: @chadcn/ui/button/<slug>
 export { Button, buttonVariants } from "./button/shy"
 export { Input } from "./input"
+export { Progress } from "./progress/sisyphus"
 export {
   Select,
   SelectContent,

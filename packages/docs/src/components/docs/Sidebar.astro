@@ -2,6 +2,7 @@
 import { getRelativeLocaleUrl } from "astro:i18n"
 
 import { getLocale, tFor } from "@/i18n/locale"
+import { listProgressSlugs } from "@/lib/progress-components"
 
 const locale = getLocale(Astro)
 const s = tFor(Astro)
@@ -13,6 +14,10 @@ const sections = [
 
 const components = [
   { name: "Button", href: getRelativeLocaleUrl(locale, "docs/components/button") },
+  {
+    name: "Progress",
+    href: getRelativeLocaleUrl(locale, `docs/components/progress/${listProgressSlugs()[0]}`),
+  },
 ]
 
 const pathname = new URL(Astro.request.url).pathname
