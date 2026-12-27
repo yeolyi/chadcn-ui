@@ -1,0 +1,98 @@
+import CodeBlock from "@/components/docs/CodeBlock.astro"
+import ExamplePreview from "@/components/docs/ExamplePreview.astro"
+import { InstallTabs } from "@/components/docs/InstallTabs"
+import { TextareaDisabled } from "@/components/demos/textarea/TextareaDisabled"
+import { TextareaMain } from "@/components/demos/textarea/TextareaMain"
+import { TextareaMaxLength } from "@/components/demos/textarea/TextareaMaxLength"
+import { TextareaWithButton } from "@/components/demos/textarea/TextareaWithButton"
+import { TextareaWithLabel } from "@/components/demos/textarea/TextareaWithLabel"
+import { TextareaWithText } from "@/components/demos/textarea/TextareaWithText"
+import { textareaSnippets } from "./textarea.snippets"
+
+<ExamplePreview>
+  <TextareaMain slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={textareaSnippets(props.slug).main} />
+</ExamplePreview>
+
+{props.description && (
+  <p className="not-prose whitespace-pre-line text-[0.95rem] leading-7 text-muted-foreground">
+    {props.description}
+  </p>
+)}
+
+## 설치
+
+<InstallTabs client:load pkg="@chadcn/ui" />
+
+<CodeBlock lang="tsx" code={textareaSnippets(props.slug).install} />
+
+## 예제
+
+### 비활성화
+
+`disabled` prop으로 입력을 비활성화할 수 있습니다.
+
+<ExamplePreview>
+  <TextareaDisabled slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={textareaSnippets(props.slug).disabled} />
+</ExamplePreview>
+
+### 라벨 포함
+
+<ExamplePreview>
+  <TextareaWithLabel slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={textareaSnippets(props.slug).withLabel} />
+</ExamplePreview>
+
+### 설명 포함
+
+<ExamplePreview>
+  <TextareaWithText slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={textareaSnippets(props.slug).withText} />
+</ExamplePreview>
+
+### 버튼 포함
+
+<ExamplePreview>
+  <TextareaWithButton slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={textareaSnippets(props.slug).withButton} />
+</ExamplePreview>
+
+### 최대 길이
+
+`maxLength`를 지정하면 입력 영역이 해당 길이에 맞춰 줄어듭니다.
+
+<ExamplePreview>
+  <TextareaMaxLength slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={textareaSnippets(props.slug).maxLength} />
+</ExamplePreview>
+
+## API 레퍼런스
+
+### Textarea
+
+`Textarea` 컴포넌트는 스타일을 추가하는 `textarea` 요소의 래퍼이며, 모든 `textarea` 속성을 지원합니다.
+
+<div class="overflow-x-auto rounded-xl border">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b bg-muted/50">
+        <th class="p-3 text-left font-medium">Prop</th>
+        <th class="p-3 text-left font-medium">타입</th>
+        <th class="p-3 text-left font-medium">기본값</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b">
+        <td class="p-3 font-mono text-sm">maxLength</td>
+        <td class="p-3 font-mono text-xs">number</td>
+        <td class="p-3 font-mono text-sm">-</td>
+      </tr>
+      <tr>
+        <td class="p-3 font-mono text-sm">disabled</td>
+        <td class="p-3 font-mono text-xs">boolean</td>
+        <td class="p-3 font-mono text-sm">false</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

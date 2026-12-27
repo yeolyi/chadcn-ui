@@ -1,0 +1,98 @@
+import CodeBlock from "@/components/docs/CodeBlock.astro"
+import ExamplePreview from "@/components/docs/ExamplePreview.astro"
+import { InstallTabs } from "@/components/docs/InstallTabs"
+import { TextareaDisabled } from "@/components/demos/textarea/TextareaDisabled"
+import { TextareaMain } from "@/components/demos/textarea/TextareaMain"
+import { TextareaMaxLength } from "@/components/demos/textarea/TextareaMaxLength"
+import { TextareaWithButton } from "@/components/demos/textarea/TextareaWithButton"
+import { TextareaWithLabel } from "@/components/demos/textarea/TextareaWithLabel"
+import { TextareaWithText } from "@/components/demos/textarea/TextareaWithText"
+import { textareaSnippets } from "./textarea.snippets"
+
+<ExamplePreview>
+  <TextareaMain slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={textareaSnippets(props.slug).main} />
+</ExamplePreview>
+
+{props.description && (
+  <p className="not-prose whitespace-pre-line text-[0.95rem] leading-7 text-muted-foreground">
+    {props.description}
+  </p>
+)}
+
+## Installation
+
+<InstallTabs client:load pkg="@chadcn/ui" />
+
+<CodeBlock lang="tsx" code={textareaSnippets(props.slug).install} />
+
+## Examples
+
+### Disabled
+
+Use the `disabled` prop to disable the textarea.
+
+<ExamplePreview>
+  <TextareaDisabled slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={textareaSnippets(props.slug).disabled} />
+</ExamplePreview>
+
+### With Label
+
+<ExamplePreview>
+  <TextareaWithLabel slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={textareaSnippets(props.slug).withLabel} />
+</ExamplePreview>
+
+### With Text
+
+<ExamplePreview>
+  <TextareaWithText slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={textareaSnippets(props.slug).withText} />
+</ExamplePreview>
+
+### With Button
+
+<ExamplePreview>
+  <TextareaWithButton slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={textareaSnippets(props.slug).withButton} />
+</ExamplePreview>
+
+### Max Length
+
+When `maxLength` is set, the field contracts in proportion to that length.
+
+<ExamplePreview>
+  <TextareaMaxLength slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={textareaSnippets(props.slug).maxLength} />
+</ExamplePreview>
+
+## API Reference
+
+### Textarea
+
+The `Textarea` component is a wrapper around the native `textarea` element that adds styling. It accepts every `textarea` prop.
+
+<div class="overflow-x-auto rounded-xl border">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b bg-muted/50">
+        <th class="p-3 text-left font-medium">Prop</th>
+        <th class="p-3 text-left font-medium">Type</th>
+        <th class="p-3 text-left font-medium">Default</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b">
+        <td class="p-3 font-mono text-sm">maxLength</td>
+        <td class="p-3 font-mono text-xs">number</td>
+        <td class="p-3 font-mono text-sm">-</td>
+      </tr>
+      <tr>
+        <td class="p-3 font-mono text-sm">disabled</td>
+        <td class="p-3 font-mono text-xs">boolean</td>
+        <td class="p-3 font-mono text-sm">false</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

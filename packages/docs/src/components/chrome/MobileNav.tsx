@@ -24,16 +24,20 @@ interface Props {
   basePath: string
   strings: MobileNavStrings
   buttonHref: string
+  textareaHref: string
 }
 
-export function MobileNav({ basePath, strings, buttonHref }: Props) {
+export function MobileNav({ basePath, strings, buttonHref, textareaHref }: Props) {
   const [open, setOpen] = React.useState(false)
   const homeHref = basePath || "/"
   const sections = [
     { name: strings.introduction, href: `${basePath}/docs` },
     { name: strings.installation, href: `${basePath}/docs/installation` },
   ]
-  const components = [{ name: "Button", href: buttonHref }]
+  const components = [
+    { name: "Button", href: buttonHref },
+    { name: "Textarea", href: textareaHref },
+  ]
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>

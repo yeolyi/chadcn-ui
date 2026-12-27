@@ -102,6 +102,11 @@
       "import": "./dist/button/baljak.js",
       "require": "./dist/button/baljak.cjs"
     },
+    "./textarea/terse": {
+      "types": "./dist/textarea/terse.d.ts",
+      "import": "./dist/textarea/terse.js",
+      "require": "./dist/textarea/terse.cjs"
+    },
     "./styles.css": "./dist/styles.css"
   },
   "files": [
