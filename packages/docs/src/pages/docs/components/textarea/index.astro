@@ -1,0 +1,10 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n"
+
+import { listTextareaSlugs } from "@/lib/textarea-components"
+
+return Astro.redirect(
+  getRelativeLocaleUrl("ko", `docs/components/textarea/${listTextareaSlugs()[0]}`),
+  301, // prerendered: 301 refreshes at once, 302 waits two seconds
+)
+---
