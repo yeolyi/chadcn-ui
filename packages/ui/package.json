@@ -102,6 +102,11 @@
       "import": "./dist/button/baljak.js",
       "require": "./dist/button/baljak.cjs"
     },
+    "./progress/sisyphus": {
+      "types": "./dist/progress/sisyphus.d.ts",
+      "import": "./dist/progress/sisyphus.js",
+      "require": "./dist/progress/sisyphus.cjs"
+    },
     "./styles.css": "./dist/styles.css"
   },
   "files": [

@@ -1,0 +1,82 @@
+import CodeBlock from "@/components/docs/CodeBlock.astro"
+import ExamplePreview from "@/components/docs/ExamplePreview.astro"
+import { InstallTabs } from "@/components/docs/InstallTabs"
+import { ProgressControlled } from "@/components/demos/progress/ProgressControlled"
+import { ProgressLabel } from "@/components/demos/progress/ProgressLabel"
+import { ProgressMain } from "@/components/demos/progress/ProgressMain"
+import { progressSnippets } from "./progress.snippets"
+
+<ExamplePreview>
+  <ProgressMain slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={progressSnippets(props.slug).main} />
+</ExamplePreview>
+
+{props.description && (
+  <p className="not-prose whitespace-pre-line text-[0.95rem] leading-7 text-muted-foreground">
+    {props.description}
+  </p>
+)}
+
+## 설치
+
+<InstallTabs client:load pkg="@chadcn/ui" />
+
+<CodeBlock lang="tsx" code={progressSnippets(props.slug).install} />
+
+## 사용법
+
+<CodeBlock lang="tsx" code={`<Progress value={33} />`} />
+
+### 키보드
+
+진행 바에 포커스를 두고 오른쪽 또는 위쪽 화살표 키를 누르면 손잡이가 앞으로 이동합니다.
+
+## 예제
+
+### 라벨
+
+`aria-labelledby`로 진행 바와 라벨을 연결합니다.
+
+<ExamplePreview>
+  <ProgressLabel slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={progressSnippets(props.slug).label} />
+</ExamplePreview>
+
+### 제어
+
+`value` prop으로 도달할 수 있는 목표 지점을 지정합니다.
+
+<ExamplePreview>
+  <ProgressControlled slug={props.slug} client:load slot="preview" />
+  <CodeBlock slot="code" lang="tsx" code={progressSnippets(props.slug).controlled} />
+</ExamplePreview>
+
+## API 레퍼런스
+
+### Progress
+
+`Progress` 컴포넌트는 Radix UI의 `Progress.Root`를 확장하며, 나머지 prop은 그대로 전달됩니다. 보조 기술에는 항상 실제 `value`가 전달됩니다.
+
+<div class="overflow-x-auto rounded-xl border">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b bg-muted/50">
+        <th class="p-3 text-left font-medium">Prop</th>
+        <th class="p-3 text-left font-medium">타입</th>
+        <th class="p-3 text-left font-medium">기본값</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b">
+        <td class="p-3 font-mono text-sm">value</td>
+        <td class="p-3 font-mono text-xs">number | null</td>
+        <td class="p-3 font-mono text-sm">-</td>
+      </tr>
+      <tr>
+        <td class="p-3 font-mono text-sm">max</td>
+        <td class="p-3 font-mono text-xs">number</td>
+        <td class="p-3 font-mono text-sm">100</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

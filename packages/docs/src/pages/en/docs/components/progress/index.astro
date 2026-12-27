@@ -1,0 +1,9 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n"
+
+import { listProgressSlugs } from "@/lib/progress-components"
+
+return Astro.redirect(
+  getRelativeLocaleUrl("en", `docs/components/progress/${listProgressSlugs()[0]}`),
+)
+---
